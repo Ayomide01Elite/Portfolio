@@ -28,7 +28,7 @@
       <div class="status">Cybersecurity Portfolio</div>
       <h1>Kehinde Justinah Coker</h1>
       <div class="role">Aspiring SOC Analyst — Automation-Focused</div>
-      <p class="intro">Cybersecurity student with hands-on experience collaborating with team members in a project capacity on SOC monitoring, vulnerability management, SOAR automation, and phishing campaign analysis. Looking for a Cybersecurity Intern, SOC Analyst Intern, Junior SOC Analyst, Security Operations Intern, or Vulnerability Management Intern position to gain production experience from the foundation built by these projects.</p>
+      <p class="intro">Cybersecurity student and AI Engineering Fellow building KampeSecure, a tool that finds and fixes security vulnerabilities in code. Hands-on project experience in SOC monitoring, vulnerability management, SOAR automation and DevSecOps. Looking for intern or junior roles in AI security, DevSecOps, security automation or SOC operations.</p>
       <div class="hero-links">
         <a href="https://github.com/Ayomide01Elite" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="https://www.linkedin.com/in/kehinde-coker-524603347" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -43,7 +43,11 @@
   <section id="about">
     <div class="section-title">About</div>
     <div class="bio">
-      <p>I'm a cybersecurity student with hands-on experience collaborating with team members in a project capacity on SOC monitoring, vulnerability management, SOAR automation, and phishing campaign analysis. I'm interested in helping automate as much of the response side of security operations as possible, not just detection. I'm looking for a Cybersecurity Intern, SOC Analyst Intern, Junior SOC Analyst, Security Operations Intern, or Vulnerability Management Intern position to gain production experience from the foundation built by these projects.</p>
+      <p>I'm a cybersecurity student with hands-on project experience in SOC monitoring, vulnerability management, SOAR automation, DevSecOps pipelines and phishing campaign analysis, mostly through team projects at Expadox Labs and She Codes Africa.
+
+I'm most interested in the response side of security. Finding problems is useful, but fixing them quickly is what reduces risk. That's why I'm now training as an AI Engineering Fellow at Learn2Earn and building KampeSecure, a Python tool that scans Git repositories, applies a targeted fix, verifies it, and opens a pull request for human review.
+
+I'm looking for a Cybersecurity Intern, Junior SOC Analyst, DevSecOps, Security Automation or Vulnerability Management position where I can turn the foundation built through these projects into production experience.</p>
     </div>
   </section>
 
@@ -93,6 +97,31 @@
 
   <section id="projects">
     <div class="section-title">Featured Projects</div>
+    
+     <div class="case">
+      <div class="case-top">
+        <h3>KampeSecure: AI-Assisted Vulnerability Detection & Remediation</h3>
+        <span class="tag">Status: In progress (Version 1 targets Git repositories)</span>
+      </div>
+
+      <div class="field"><div class="k">Project</div><div class="v">KampeSecure is a developer security tool that fixes what it finds. Most scanners produce a long report that developers end up ignoring, so serious issues sit open for weeks. KampeSecure finds a problem, applies a targeted fix, verifies the fix, and opens a small pull request for a person to review. It never merges anything on its own.</div></div>
+      <div class="field"><div class="k">Objective</div><div class="v">Help developers "build fast and stay secure" by automating the step after detection: remediation. Version 1 covers exposed credentials and risky CI/CD pipelines. Dependencies, SQL injection and XSS come next..</div></div>
+      <div class="field"><div class="k">Architecture &amp; Tools</div><div class="v">Every scan follows the same pipeline:
+
+1. Sandbox: copy the project into a throwaway folder so the original is never touched.
+2. Detect: find issues with gitleaks (secrets), actionlint (CI/CD workflows) and Semgrep (insecure code patterns).
+3. Triage: classify each finding as real, a false alarm, or needing human review.
+4. Patch: apply a small, targeted fix to confirmed issues.
+5. Verify: re-scan the patched copy to confirm the problem is gone.
+6. Package: produce a pull request with a plain-language explanation, the evidence, and a rollback note..</div></div>
+      <div class="field"><div class="k">My Contribution</div><div class="v">I wrote the product plan, build roadmap and safety rules. I built a practice playground of two apps (Flask and Express) with 22 planted vulnerabilities, plus a scoring script that grades the tool without any AI calls. I then built the tool in Python with Google Antigravity as an AI coding assistant: the secrets and CI/CD detectors, a secret-masking layer, the scan command, the fixers and verifier, and a hardened sandbox with automated tests. I reviewed and tested the AI-generated code myself.</div></div>
+      <div class="field"><div class="k">Results &amp; Limitations</div><div class="v">10 of 22 planted vulnerabilities detected, 6 fixes verified.</div><div class="v note">2 of 5 vulnerability types covered, static-check verification only, not yet tested on unseen code.</div></div>
+      <div class="field"><div class="k">Lessons Learned</div><div class="v">"Done" from an AI helper means "check it." Twice, work that looked finished wasn't. Running the code myself caught a package conflict and a scan that quietly fixed nothing.
+Never let a model write a hash from memory. One commit hash in the first draft looked plausible but was wrong. Hashes and version numbers now come from a lookup or go to a human.
+Test with hostile input. My tests showed the sandbox would have copied private files from a malicious repository.
+Keep the safety rules in writing. Every time an AI helper skipped a step, it was a rule I had already written down.
+Small, checked steps beat big ones. Each milestone ends with a stop, a review and a save point..</div></div>
+    </div>
 
     <div class="case">
       <div class="case-top">
