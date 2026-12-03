@@ -106,21 +106,25 @@ I'm looking for a Cybersecurity Intern, Junior SOC Analyst, DevSecOps, Security 
 
       <div class="field"><div class="k">Project</div><div class="v">KampeSecure is a developer security tool that fixes what it finds. Most scanners produce a long report that developers end up ignoring, so serious issues sit open for weeks. KampeSecure finds a problem, applies a targeted fix, verifies the fix, and opens a small pull request for a person to review. It never merges anything on its own.</div></div>
       <div class="field"><div class="k">Objective</div><div class="v">Help developers "build fast and stay secure" by automating the step after detection: remediation. Version 1 covers exposed credentials and risky CI/CD pipelines. Dependencies, SQL injection and XSS come next..</div></div>
-      <div class="field"><div class="k">Architecture &amp; Tools</div><div class="v">Every scan follows the same pipeline:
+      <h4>Architecture &amp; Tools</h4>
+<p>Every scan follows the same pipeline:</p>
+<ol class="steps">
+  <li><strong>Sandbox:</strong> copy the project into a throwaway folder so the original is never touched.</li>
+  <li><strong>Detect:</strong> find issues with gitleaks (secrets), actionlint (CI/CD workflows) and Semgrep (insecure code patterns).</li>
+  <li><strong>Triage:</strong> classify each finding as real, a false alarm, or needing human review.</li>
+  <li><strong>Patch:</strong> apply a small, targeted fix to confirmed issues.</li>
+  <li><strong>Verify:</strong> re-scan the patched copy to confirm the problem is gone.</li>
+  <li><strong>Package:</strong> produce a pull request with a plain-language explanation, the evidence, and a rollback note.</li>
+</ol>
 
-1. Sandbox: copy the project into a throwaway folder so the original is never touched.<br><br>
-2. Detect: find issues with gitleaks (secrets), actionlint (CI/CD workflows) and Semgrep (insecure code patterns).<br><br>
-3. Triage: classify each finding as real, a false alarm, or needing human review.<br><br>
-4. Patch: apply a small, targeted fix to confirmed issues.<br><br>
-5. Verify: re-scan the patched copy to confirm the problem is gone.<br><br>
-6. Package: produce a pull request with a plain-language explanation, the evidence, and a rollback note.</div></div>
-      <div class="field"><div class="k">My Contribution</div><div class="v">I wrote the product plan, build roadmap and safety rules. I built a practice playground of two apps (Flask and Express) with 22 planted vulnerabilities, plus a scoring script that grades the tool without any AI calls. I then built the tool in Python with Google Antigravity as an AI coding assistant: the secrets and CI/CD detectors, a secret-masking layer, the scan command, the fixers and verifier, and a hardened sandbox with automated tests. I reviewed and tested the AI-generated code myself.</div></div>
-      <div class="field"><div class="k">Results &amp; Limitations</div><div class="v">10 of 22 planted vulnerabilities detected, 6 fixes verified.</div><div class="v note">2 of 5 vulnerability types covered, static-check verification only, not yet tested on unseen code.</div></div>
-      <div class="field"><div class="k">Lessons Learned</div><div class="v">"Done" from an AI helper means "check it." Twice, work that looked finished wasn't. Running the code myself caught a package conflict and a scan that quietly fixed nothing.<br><br>
-Never let a model write a hash from memory. One commit hash in the first draft looked plausible but was wrong. Hashes and version numbers now come from a lookup or go to a human.<br><br>
-Test with hostile input. My tests showed the sandbox would have copied private files from a malicious repository.<br><br>
-Keep the safety rules in writing. Every time an AI helper skipped a step, it was a rule I had already written down.<br><br>
-Small, checked steps beat big ones. Each milestone ends with a stop, a review and a save point.</div></div>
+<h4>Lessons Learned</h4>
+<ul class="steps">
+  <li><strong>"Done" from an AI helper means "check it."</strong> Twice, work that looked finished wasn't. Running the code myself caught a package conflict and a scan that quietly fixed nothing.</li>
+  <li><strong>Never let a model write a hash from memory.</strong> One commit hash in the first draft looked plausible but was wrong. Hashes and version numbers now come from a lookup or go to a human.</li>
+  <li><strong>Test with hostile input.</strong> My tests showed the sandbox would have copied private files from a malicious repository.</li>
+  <li><strong>Keep the safety rules in writing.</strong> Every time an AI helper skipped a step, it was a rule I had already written down.</li>
+  <li><strong>Small, checked steps beat big ones.</strong> Each milestone ends with a stop, a review and a save point.</li>
+</ul>
     </div>
 
     <div class="case">
