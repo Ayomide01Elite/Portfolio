@@ -78,10 +78,40 @@ footer { margin-top:64px; font-size:13px; color:#5B6572; font-family:'JetBrains 
   .hero-photo { width:160px; max-width:60vw; }
 }
 
+/* Lists match the paragraph colour */
 .steps {
   padding-left: 1.4rem;
 }
 .steps li {
   margin-bottom: 0.6rem;
   line-height: 1.6;
+  color: #AEB8C2;          /* same as .field .v */
 }
+.steps strong {
+  color: #C9D3DC;          /* slightly brighter than normal text, not white */
+  font-weight: 600;
+}
+
+/* Times New Roman everywhere */
+body,
+h1, h2, h3,
+.mono,
+nav.top .inner,
+.status,
+.hero-links a,
+.hero-links span,
+.section-title,
+.field .k,
+.tag,
+.case .links a,
+.link-card .sub,
+footer {
+  font-family: "Times New Roman", Times, serif;
+}
+
+/* Times looks smaller than Inter, so raise the sizes a little */
+body { font-size: 17px; }
+.field .v, .steps li { font-size: 16px; }
+.skill-card ul { font-size: 15.5px; }
+.field .k, .tag, .link-card .sub, footer { font-size: 13px; }
+nav.top .inner, .status, .section-title, .hero-links a, .hero-links span, .case .links a { font-size: 14px; }
